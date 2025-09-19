@@ -1,25 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect, useState } from "react";
+import PostsPage from "./PostsPage";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const vtStateUrl = urlParams.get("vt_state_url");
+
+    async function loadState() {
+      if (vtStateUrl) {
+        // беремо state.json з параметра
+        const response = await fetch(vtStateUrl);
+        const data = await response.json();
+        setPosts(data);
+        setLoading(false);
+      } else {
+        // fallback — реальний API
+        const response = await fetch("https://jsonplaceholder.typicode.com/posts");
+        const data = await response.json();
+        setPosts(data);
+        setLoading(false);
+      }
+    }
+
+    loadState();
+  }, []);
+
+  if (loading) return <p>Loading...</p>;
+  return <PostsPage posts={posts} />;
 }
 
 export default App;

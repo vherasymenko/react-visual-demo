@@ -1,0 +1,14 @@
+[
+  {
+    "userId": 1,
+    "id": 1,
+    "title": "Test title 1",
+    "body": "Lorem ipsum dolor sit amet"
+  },
+  {
+    "userId": 1,
+    "id": 2,
+    "title": "Test title 2",
+    "body": "Another post text"
+  }
+]
